@@ -2,5 +2,5 @@
 * [Home](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki)
 * [Código]
 * [Reporte](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Reporte)
-* [Ejecución del código]
-* [Video de demostracion]
+* [Diagramas de conexión](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Diagramas-de-conexiones)
+* [Video de demostración]
