@@ -6,7 +6,7 @@ Dichos componentes deben ser interconectados de manera que queden así:
 
 ![arduino](https://user-images.githubusercontent.com/49107258/120766749-2658bc00-c4e0-11eb-891c-dd758781f990.png)
 
-Los componentes requeridos para las conexiones de la Raspberry: Una pantalla OLED de 128x32 y una Raspberry Pi 4B.
+Los componentes requeridos para las conexiones de la Raspberry son: Una pantalla OLED de 128x32 y una Raspberry Pi 4B.
 
 Dichos componentes deben ser interconectados de manera que queden así:
 
