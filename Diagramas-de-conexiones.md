@@ -12,13 +12,13 @@ Dichos componentes deben ser interconectados de manera que queden así:
 
 ![raspberry](https://user-images.githubusercontent.com/49107258/120766772-2b1d7000-c4e0-11eb-83ac-7447bd74b21d.png)
 
-Una vez se encuentren en este estado a ambos dispositivos solos les faltaran unos componentes completamente el sistema a como nosotros lo manejamos. Los componentes restantes serian: Las fuentes de alimentación tanto de la Raspberry como del Arduino, una cámara web USB (en nuestro caso utilizamos la Logitech C920), un cable Ethernet y un cable tipo A/B.
+Una vez se encuentren en este estado a ambos dispositivos solo les faltaran unos componentes para que quede como una replica del sistema que nosotros manejamos. Los componentes restantes son: Las fuentes de alimentación tanto de la Raspberry como del Arduino, una cámara web USB (en nuestro caso utilizamos la Logitech C920), un cable Ethernet y un cable tipo A/B.
 
-La siguiente imagen resalta el resultado de la conexión de estos últimos componentes al otorgarnos una vista al circuito completo.
+La siguiente imagen resalta el resultado de la conexión de estos últimos componentes y nos otorga una vista al circuito completo.
 
 ![circuito armado](https://user-images.githubusercontent.com/49107258/120766785-2e186080-c4e0-11eb-9dde-93c847201aca.JPG)
 
-Cabe mencionar que los protocolos de comunicación empleados fueron I2C y UART. El protocolo I2C se utilizó para la comunicación entre la Raspberry y la pantalla OLED. El protocolo UART (comunicación serial) se utilizó a través de la conexión USB entre el Arduino y la Raspberry. Se opto por una conexión USB con el fin de ahorrar el uso de convertidor para los valores lógicos (voltaje) distintos entre la Raspberry y el Arduino.
+Cabe mencionar que los protocolos de comunicación empleados fueron I2C y UART. El protocolo I2C se utilizó para la comunicación entre la Raspberry y la pantalla OLED. El protocolo UART (comunicación serial) se utilizó a través de la conexión USB entre el Arduino y la Raspberry. Se optó por una conexión USB con el fin de ahorrar el uso de un convertidor para los valores lógicos (voltaje) distintos que manejan la Raspberry y el Arduino.
 
 Más detalles del I2C: El protocolo utiliza 2 hilos de comunicación. Uno de reloj y uno de datos (SCL y SDA). En base a las señales de reloj del SCL se sincroniza la comunicación entre el dispositivo maestro y los dispositivos esclavos. Se cuenta con 4 configuraciones de velocidad de transmisión. El maestro una señal de inicio y fin de comunicación con los esclavos. En medio de esto este envía la dirección del esclavo y un byte que indica si va a escribirle o leerlo. Fuera de los pines de VCC y tierra de la Raspberry se utilizaron los pines 3 y 5 que son los de SDA y SCL respectivamente.
 
