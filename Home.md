@@ -6,7 +6,7 @@ Reporte (descripción de los códigos):
 
 Video de demostrativo de ejecución:
 
-Diagrama de conexiones:
+Diagramas de conexiones:
 
 Secuencia de configuración:
 
