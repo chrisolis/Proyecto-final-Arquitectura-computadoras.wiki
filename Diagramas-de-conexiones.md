@@ -1,0 +1,1 @@
+Este apartado describe por medio de ilustraciones, las conexiones que deben encontrarse implementadas con el fin de poder ejecutar los códigos y obtener una ejecución correcta.
