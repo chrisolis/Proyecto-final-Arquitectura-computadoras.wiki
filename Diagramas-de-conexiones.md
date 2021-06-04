@@ -1,6 +1,6 @@
 Este apartado describe por medio de ilustraciones, las conexiones que deben encontrarse implementadas con el fin de poder ejecutar los códigos y obtener una ejecución correcta.
 
-Los componentes requeridos para las conexiones del Arduino: Un KY-015 para medir la temperatura, un Arduino Uno, cables, una resistencia de 10kΩ, una fotorresistencia para medir la luz y un HC-SR04 para medir la distancia.
+Los componentes requeridos para las conexiones del Arduino son: Un KY-015 para medir la temperatura, un Arduino Uno, cables, una resistencia de 10kΩ, una fotorresistencia para medir la luz y un HC-SR04 para medir la distancia.
 
 Dichos componentes deben ser interconectados de manera que queden así:
 
