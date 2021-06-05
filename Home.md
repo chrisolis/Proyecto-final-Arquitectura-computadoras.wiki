@@ -1,6 +1,6 @@
 # Welcome to the Proyecto-final-Arquitectura-computadoras wiki!
 
-Códigos: 
+Códigos: Arduino - https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/blob/main/proyecto.ino, Folder completo a tener en la Raspberry - https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/tree/main/SmartHub, Principal de la Raspberry - https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/blob/main/SmartHub/hub.py, UI del proyecto - https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/blob/main/SmartHub/GUI.py
 
 Reporte (descripción de los códigos): 
 
