@@ -4,7 +4,7 @@ Códigos:
 
 Reporte (descripción de los códigos): 
 
-Video de demostrativo de ejecución:
+Video demostrativo de ejecución:
 
 Diagramas de conexión: https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Diagramas-de-conexiones
 
