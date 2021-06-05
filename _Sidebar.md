@@ -5,4 +5,4 @@
 * [Video de demostración](https://youtu.be/fjn8EbUaX9A)
 * [Diagramas de conexión](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Diagramas-de-conexiones)
 * [Secuencia de configuración](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Secuencia-de-configuraci%C3%B3n)
-* [Guia de uso]
+* [Guia de uso](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Guia-de-uso)
