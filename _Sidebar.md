@@ -1,6 +1,6 @@
 **Wiki**
 * [Home](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki)
-* [Código]
+* [Códigos](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras)
 * [Reporte](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Reporte)
 * [Video de demostración](https://youtu.be/fjn8EbUaX9A)
 * [Diagramas de conexión](https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Diagramas-de-conexiones)
