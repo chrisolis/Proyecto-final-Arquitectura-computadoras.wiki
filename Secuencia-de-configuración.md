@@ -26,4 +26,4 @@ Lo cual debe terminar viéndose como en la siguiente imagen.
 
 ![5](https://user-images.githubusercontent.com/49107258/120878795-5bb6e580-c584-11eb-93dc-429986f20f19.png)
 
-Una vez se ejecuta dicho comando, el programa se debe encontrar corriendo y podemos pasar al apartado de Guia de uso de la wiki.
+Una vez se ejecuta dicho comando, el programa se debe encontrar corriendo y podemos pasar al apartado de Guia de uso de la Wiki.
