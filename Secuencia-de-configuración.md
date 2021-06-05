@@ -1,10 +1,10 @@
-Una vez se realizaron las conexiones a como aparecen en el apartado de Diagramas de conexión y se han descargado los códigos del apartado de Códigos, se deben de realizar los siguientes pasos con el fin de poder ejecutar el proyecto de manera correcta y poder pasar al apartado en el que se explica la guía de uso del mismo.
+Una vez se realizaron las conexiones a como aparecen en el apartado de Diagramas de conexión y se han descargado los códigos del apartado de Códigos, se deben de realizar los siguientes pasos con el fin de poder ejecutar el proyecto de manera correcta y poder pasar al apartado en el que se explica la guía de uso de este.
 
 1. Primero debe cargarse el código proyecto.ino a la placa Arduino Uno. Para esto abrimos el código en el Arduino IDE. Seleccionamos la placa que en este momento en lugar de estar conectada a la Raspberry deberá estar conectada a la computadora en la que tengamos el IDE (que puede bien ser la misma Raspberry). Después de seleccionarla por medio del apartado de puerto en la sección de herramientas, simplemente se debe de presionar el botón llamado subir como se ve en la siguiente imagen.
 
 ![1](https://user-images.githubusercontent.com/49107258/120878786-548fd780-c584-11eb-84c6-340f6d5c7f08.png)
 
-2. Una vez se haya cargado correctamente el código a la placa del Arduino se puede verificar el funcionamiento del mismo. Para esto se debe abrir el monitor de serie (configurado para que corra a la misma tasa de baudios que aparecen en el código, 115200) y se podrá observar la llegada de los datos provistos por los sensores a través de la comunicación serial.
+2. Una vez se haya cargado correctamente el código a la placa del Arduino se puede verificar el funcionamiento de este. Para esto se debe abrir el monitor de serie (configurado para que corra a la misma tasa de baudios que aparecen en el código, 115200) y se podrá observar la llegada de los datos provistos por los sensores a través de la comunicación serial.
 
 ![2](https://user-images.githubusercontent.com/49107258/120878790-56f23180-c584-11eb-9263-f2d24746c2e8.png)
 
@@ -26,4 +26,4 @@ Lo cual debe terminar viéndose como en la siguiente imagen.
 
 ![5](https://user-images.githubusercontent.com/49107258/120878795-5bb6e580-c584-11eb-93dc-429986f20f19.png)
 
-Una vez se ejecuta dicho comando, el programa se debe encontrar corriendo y podemos pasar al apartado de Guia de uso de la Wiki.
+Una vez se ejecuta dicho comando, el programa se debe encontrar corriendo y podemos pasar al apartado de Guía de uso de la Wiki.
