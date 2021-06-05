@@ -10,4 +10,4 @@ Diagramas de conexión: https://github.com/chrisolis/Proyecto-final-Arquitectura
 
 Secuencia de configuración: https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Secuencia-de-configuraci%C3%B3n
 
-Guía de uso: 
+Guía de uso: https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Guia-de-uso
