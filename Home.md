@@ -6,7 +6,7 @@ Reporte (descripción de los códigos): https://github.com/chrisolis/Proyecto-fi
 
 Video demostrativo de ejecución: https://youtu.be/fjn8EbUaX9A
 
-Diagramas de conexión: https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Diagramas-de-conexiones
+Diagramas de conexión: https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Diagramas-de-conexi%C3%B3n
 
 Secuencia de configuración: https://github.com/chrisolis/Proyecto-final-Arquitectura-computadoras/wiki/Secuencia-de-configuraci%C3%B3n
 
