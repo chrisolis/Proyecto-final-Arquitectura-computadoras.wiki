@@ -12,10 +12,18 @@ Una vez se realizaron las conexiones a como aparecen en el apartado de Diagramas
 
 ![3](https://user-images.githubusercontent.com/49107258/120878792-58bbf500-c584-11eb-805e-2969bdc705c1.png)
 
-4.
+4. Al desplazarnos dentro de la carpeta se deben de poder visualizar los archivos a como se ven en la siguiente imagen. Lo siguiente que se debe hacer es abrir una terminal en la cual nos desplazaremos a la ubicación que vimos en la imagen (donde se encuentra GUI.py y hub.py).
 
 ![4](https://user-images.githubusercontent.com/49107258/120878794-5a85b880-c584-11eb-8e63-b0bd5ccee5af.png)
 
-5.
+5. Al tener dicha ubicación abierta en la terminal, solo restará ejecutar el siguiente comando para empezar a correr el programa.
+
+``` python
+python3 hub.py
+```
+
+Lo cual debe terminar viéndose como en la siguiente imagen.
 
 ![5](https://user-images.githubusercontent.com/49107258/120878795-5bb6e580-c584-11eb-93dc-429986f20f19.png)
+
+Una vez se ejecuta dicho comando, el programa se debe encontrar corriendo y podemos pasar al apartado de Guia de uso de la wiki.
