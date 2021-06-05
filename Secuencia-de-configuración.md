@@ -8,7 +8,7 @@ Una vez se realizaron las conexiones a como aparecen en el apartado de Diagramas
 
 ![2](https://user-images.githubusercontent.com/49107258/120878790-56f23180-c584-11eb-9263-f2d24746c2e8.png)
 
-3.
+3. Esa es toda la configuración previa requerida por parte del Arduino. Después de conectarlo nuevamente a la Raspberry, se debe realizar unos pasos en la misma con el fin de poder ejecutar el programa principal (hub.py). Para esto primero se debe contar con Python, Wia, la librería SSD1306 de Adafruit, Apache, etc. Con el fin de poder correr correctamente los códigos de la carpeta SmartHub del apartado de Códigos. Luego de tener estos instalados se debe copiar la carpeta completa a su ubicación de preferencia. Terminará viéndose similar a la siguiente imagen.
 
 ![3](https://user-images.githubusercontent.com/49107258/120878792-58bbf500-c584-11eb-805e-2969bdc705c1.png)
 
