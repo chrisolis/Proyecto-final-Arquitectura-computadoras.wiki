@@ -36,3 +36,10 @@ long duration; //Variable para guardar cuando se tardo en regresar el sonido.
 int distance; //Variable para guardar la distancia calculada
 
 ```
+De la linea 
+
+``` cpp
+```
+
+``` cpp
+```
