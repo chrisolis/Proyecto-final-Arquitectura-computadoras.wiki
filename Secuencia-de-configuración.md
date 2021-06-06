@@ -32,7 +32,9 @@ Por parte de Wia al desplazarnos al apartado de la Things podemos seleccionar nu
 
 <img width="1280" alt="1" src="https://user-images.githubusercontent.com/49107258/120910724-cfb9c200-c646-11eb-9d98-433e208c12bd.png">
 
+
 <img width="1280" alt="2" src="https://user-images.githubusercontent.com/49107258/120910727-d47e7600-c646-11eb-879d-60b2cd7462e1.png">
+
 
 <img width="1280" alt="3" src="https://user-images.githubusercontent.com/49107258/120910729-d7796680-c646-11eb-8be9-cecd5dfc46d6.png">
 
