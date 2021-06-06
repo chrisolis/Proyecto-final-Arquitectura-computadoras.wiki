@@ -27,3 +27,6 @@ Lo cual debe terminar viéndose como en la siguiente imagen.
 ![5](https://user-images.githubusercontent.com/49107258/120878795-5bb6e580-c584-11eb-93dc-429986f20f19.png)
 
 Una vez se ejecuta dicho comando, el programa se debe encontrar corriendo y podemos pasar al apartado de Guía de uso de la Wiki.
+
+Por parte de Wia al desplazarnos al apartado de la Things podemos seleccionar nuestro dispositivo (en nuestro caso la Raspberry Pi). Posteriormente cargará el apartado de los widgets asociados con dicho dispositivo. De nuestra parte tenemos 3 widgets a los cuales les asociamos el nombre de un evento en específico al realizar los llamados a la página. Para ver los cambios si no se actualizan por su cuenta, se puede recargar la página. Lo anteriormente descrito se puede ver en las siguientes imágenes.
+
