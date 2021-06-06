@@ -111,12 +111,10 @@ contador = contador + 1; //Va aumentando el valor del contador en uno por cada s
 Al encontrase múltiples archivos en el folder de la Raspberry...
 
 ``` python
-#Libreria I2C
-import smbus
-import time
-#Librerias OLED
-import board
-import digitalio
-from PIL import Image, ImageDraw, ImageFont
-import adafruit_ssd1306
+```
+
+``` python
+```
+
+``` python
 ```
