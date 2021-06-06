@@ -46,10 +46,60 @@ void setup() {
   pinMode(echoPin, INPUT); //Configura el pin del echo como Input
 }
 ```
-De la línea 36 a la línea 
+De la línea 36 a la línea 76 se declara el loop del programa. De la 37 a la 42 se lee el valor del sensor de temperatura, se convierte a string, se le añade el carácter que lo diferencia y se envía por la comunicación serial. El retraso que se observa es para garantizar libertad de errores al realizar la siguiente lectura.
 
 ``` cpp
+void loop() {
+  //Manda cada segundo los valores de temperatura, humedad, brillo y distancia.
+  int chk = DHT11.read(); //Se lee la temperatura y la humedad. El metodo de la libreria actualiza dichos atributos del objeto DHT11.
+  String tempo = String(DHT11.temperature, DEC); //Se convierte en String el atributo de temperatura con el fin de concatenarlo despues.
+  String completo = tempa + tempo; //Se concatena un String conteniendo una 'C' al string conteniendo la temperatura.
+  Serial.println(completo); //Se imprime el string completo concatenado que contiene el atributo temperature del objeto DHT11 en decimal.
+  delay(10); //Se realiza un delay con el motivo de evitar lecturas erroneas dado a una ejecucion inmediata de la siguiente linea al apenas haber terminado de mandarse el mensaje por medio de la comunicacion serial.
 ```
+De la línea 43 a la 56 se lee el valor devuelto por la fotorresistencia, con este se calcula el nivel de brillo. Al haberlo calculado los pasamos a un porcentaje en base a la lectura máxima registrada en nuestras pruebas. Si aún así se obtuviera un valor por encima del 100 registrado entonces se devuelve un resultado solo de 100, en el caso contrario se devuelve el porcentaje equivalente. Ambos casos de los porcentajes al enviarse, se convierten en Strings junto con un carácter que diferencia el dato para ser enviados por la comunicación serial. El retraso presente sirve el mismo propósito que el del valor de la temperatura.
 
 ``` cpp
+V = analogRead(LDRPin); //Lee el valor analogo de la fotoresistencia.
+  ilum = ((long)V*A*10)/((long)B*Rc*(1024-V));//Calculo del brillo
+  porcent = ((ilum/3036)*100); //Valor del brillo registrado por la fotoresistencia convertido a un porcentaje de 0 a 100.
+  if(porcent >= 100){ //Si la lectura sobrepasara el limite de 100, solo se regresa 100.
+    tempo = String(maxi); //Se convierte en String el entero maxi con el valor de intensidad maxima de brillo.
+    completo = luxa + tempo; //Se concatena un String conteniendo una 'L' al string conteniendo el entero que representa la intensidad del brillo.
+    Serial.println(completo); //Se imprime el string completo concatenado que contiene el porcentaje de luz.
+  }
+  else{
+    tempo = String(porcent); //Se convierte en String el float porcent con el valor de intensidad de la luz.
+    completo = luxa + tempo; //Se concatena un String conteniendo una 'L' al string conteniendo el entero que representa la intensidad de la luz.
+    Serial.println(completo); //Se imprime el string completo concatenado que contiene el porcentaje de luz.
+  }
+  delay(10); //Nuevamente se utiliza un retraso con el fin de garantizar errores al realizar la lectura del siguiente sensor.
+```
+De la línea 57 a la 69 se realiza la lectura del último sensor. Se mantiene apagado el trigger del sensor de distancia con el fin de garantizar que este se encuentre libre. Después se enciende por una cantidad de tiempo en lo que el echo registra el valor de la distancia. Este se convierte a centímetros, luego a un String y al igual que los otros datos se repite el proceso de añadirle un carácter, enviarlo por la comunicación serial y  utilizar un retraso.
+
+``` cpp
+//Deja el trigger apagado previo a la lectura de la distancia por 2 microsegundos para asegurar que el mismo este libre.
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  //Enciende el trigger por 10 microsegundos con el fin de generar una rafaga ultrasonica de 8 ciclos.
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  duration = pulseIn(echoPin, HIGH); //Lee el valor en microsegundos que tardo en volver el sonido.
+  distance = duration * 0.034 / 2; //Calcula la distancia en base a la velocidad del sonido.
+  tempo = String(distance); //Se convierte en String el valor entero de la distancia.
+  completo = dista + tempo; //Se concatena un String conteniendo una 'D' al string conteniendo el entero que representa la intensidad del brillo.
+  Serial.println(completo); //Envia el valor de la distancia junto con el caracter previamente descrito por la comunicacion serial.
+  delay(10); //Se realiza un retraso despues de el envio del mensaje por comunicacion serial.
+```
+Para terminar de la línea 70 a la 76, aumenta el valor del contador y se completa el tiempo faltante para constituir un segundo entre tomas de datos. Al revisar el contador si este tiene un valor de 10 se envía un carácter diferente a los previos por la comunicación serial como prueba de que pasaron los 10 segundos. Una vez esto pasa, se reinicia el contador con el fin de llevar el conteo nuevamente.
+
+``` cpp
+contador = contador + 1; //Va aumentando el valor del contador en uno por cada segundo que pase.   
+  delay(970); //Delay compensando los tiempos de lectura con el fin de completar el segundo.
+  if(contador == 10){ //Si llega a diez el contador indica que ya pasaron 10 segundos
+    contador = 0; //Se devuelve el contador a su valor inicial.
+    Serial.println(esHora); //Se envia una 'T' para indicarle a la Raspberry que ya pasaron 10 segundos.
+  }
+}
 ```
