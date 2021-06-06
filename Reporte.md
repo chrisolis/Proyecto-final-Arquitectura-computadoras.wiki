@@ -36,7 +36,17 @@ long duration; //Variable para guardar cuando se tardo en regresar el sonido.
 int distance; //Variable para guardar la distancia calculada
 
 ```
-De la linea 
+De la línea 29 a la 35, se configuran los pines del sensor de temperatura, se configura la velocidad de la comunicación serial y se vincula el pin del sensor de temperatura con su objeto.
+
+``` cpp
+void setup() {
+  DHT11.attach(2); //Se realiza la conexion al pin analogo 2 al que se encuentra conectada la linea de datos del sensor.  
+  Serial.begin(115200); //Comunicacion a 115200.
+  pinMode(trigPin, OUTPUT); //Configura el pin del trigger como Output
+  pinMode(echoPin, INPUT); //Configura el pin del echo como Input
+}
+```
+De la línea 36 a la línea 
 
 ``` cpp
 ```
