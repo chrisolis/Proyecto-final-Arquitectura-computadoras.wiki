@@ -30,3 +30,9 @@ Una vez se ejecuta dicho comando, el programa se debe encontrar corriendo y pode
 
 Por parte de Wia al desplazarnos al apartado de la Things podemos seleccionar nuestro dispositivo (en nuestro caso la Raspberry Pi). Posteriormente cargará el apartado de los widgets asociados con dicho dispositivo. De nuestra parte tenemos 3 widgets a los cuales les asociamos el nombre de un evento en específico al realizar los llamados a la página. Para ver los cambios si no se actualizan por su cuenta, se puede recargar la página. Lo anteriormente descrito se puede ver en las siguientes imágenes.
 
+<img width="1280" alt="1" src="https://user-images.githubusercontent.com/49107258/120910724-cfb9c200-c646-11eb-9d98-433e208c12bd.png">
+
+<img width="1280" alt="2" src="https://user-images.githubusercontent.com/49107258/120910727-d47e7600-c646-11eb-879d-60b2cd7462e1.png">
+
+<img width="1280" alt="3" src="https://user-images.githubusercontent.com/49107258/120910729-d7796680-c646-11eb-8be9-cecd5dfc46d6.png">
+
