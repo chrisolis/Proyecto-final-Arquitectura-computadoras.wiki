@@ -108,7 +108,55 @@ contador = contador + 1; //Va aumentando el valor del contador en uno por cada s
 
 # Código a ejecutar por parte de la Raspberry Pi
 
-Al encontrase múltiples archivos en el folder de la Raspberry...
+Al encontrase múltiples archivos en el folder de la Raspberry como los componentes de la interfaz, el código de la interfaz, etc. Solo se describe aquí el código principal para correr todo el sistema. Este código lleva de nombre hub.py.
+
+Hub.py al ejecutarse inicia la interfaz gráfica gracias a las imágenes en el folder junto con el código de GUI.py (generado a partir de la herramienta de diseño de Qt Designer). Al iniciarse este actualiza las etiquetas de la interfaz con los valores de los sensores recibidos por medio de la comunicación serial. También se actualiza un reloj mostrando la hora y al iniciar el sistema se genera el texto de la etiqueta relacionada con la fecha. Al igual que con 2 botones en la interfaz se puede abrir (con la aplicación predeterminada del sistema operativo) un archivo de texto que registra los valores de los sensores cada segundo y con el otro ampliar la señal de video recibida por medio de una cámara externa. Al pasar 10 segundos se envían a Wia y a una pantalla OLED los valores registrados por parte de la Raspberry Pi.
+
+Empezando el código se puede ver que de la línea 1 a la 25 consisten en la importación de las librerías necesarias.
+
+``` python
+  
+import serial #Libreria para la comunicacion serial.
+import subprocess #Libreria para la apertura del archivo de texto generado en la aplicacion default del sistema.
+#Librerias 1 a 4 para poder manejar la pantalla OLED, obtenidas de consultar la pagina de Github 
+#de Adafruit SSD1306 para comunicacion con pantallas OLED por I2C.
+import board #1
+import digitalio #2
+from PIL import Image, ImageDraw, ImageFont #3
+import adafruit_ssd1306 #4
+from wia import Wia #Libreria 1 para realizar llamadas a Wia.
+import random #Libreria 2 para realizar llamadas a Wia.
+import requests #Libreria 3 para realizar llamadas a Wia.
+import sys #Libreria 1 para la ejecucion de las ventanas de la interfaz.
+import math #Libreria 1 para el uso de la camara.
+import cv2 #Libreria 2 para el uso de la camara.
+import datetime #Libreria para el uso de la fecha al igual que liberia 4 para realizar llamadas a Wia.
+import time #Libreria para el uso de timers y tiempo del sistema.
+#Librerias 2 a 7 para el uso de la interfaz por medio de PyQt y llamadas a objetos generados 
+#por medio de QTDesigner que pertenecen al codigo de Python correspondiente a la interfaz. 
+from PyQt5.QtWidgets import * #2
+from PyQt5.QtCore import * #3
+from PyQt5.QtCore import Qt, QTimer, pyqtSlot #4
+from PyQt5 import QtCore, QtGui, QtWidgets #5
+from PyQt5.QtGui import * #6
+from GUI import* #7
+```
+De la línea 26 a la 29
+
+``` python
+#Configuracion del video de la camara
+
+Capture = cv2.VideoCapture(0) #Asigna el video de la camara que aparece en el indice como 0 a la variable Capture (para uso futuro en los metodos de Camera) por medio de la libreria cv2.
+```
+
+``` python
+```
+
+``` python
+```
+
+``` python
+```
 
 ``` python
 ```
