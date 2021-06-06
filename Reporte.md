@@ -2,7 +2,9 @@ Este reporte no entra en la descripción especifica de cada línea dado a los co
 
 El código de Arduino bajo el nombre proyecto.ino se encarga del primer punto. Este establece que se deben medir 3 variables físicas diferentes. Las variables que decidimos medir fueron la distancia, luz y temperatura.
 
-Para esto empezamos el código por lo que es la importación de librerías, 
+En general el código de Arduino recibe los valores de los sensores, agrega caracteres a dichos valores con el fin de diferenciarlos por parte de la Raspberry, manda dichos valores junto con los caracteres como mensajes enviados por la comunicación serial. Esto lo realiza cada segundo. Existe un contador que sube uno en valor al pasar cada segundo. Al llegar a un valor de 10 (indicando que pasaron 10 segundos) se envía un carácter que le indica a la Raspberry que pasaron los 10 segundo, con el fin de que esta mande los datos a Wia y realice otras acciones. 
+
+Para esto empezamos el código por lo que es la importación de la librería con la cual controlamos el sensor de temperatura, declaramos los pines de control del sensor de distancia, las variables para el envío de mensajes, las variables para los cálculos relacionados con la distancia y la luz; Los caracteres con los que la Raspberry diferencia los valores que se mandan por la comunicación serial y una con la cual se lleva un conteo del tiempo para medir cuando pasen los 10 segundos. Todo esto de la línea 1 a la 28.
 
 ``` cpp
 //HC-SR04
@@ -32,12 +34,5 @@ boolean newData = false;
 int contador = 0; //Variable para contar los 10 segundos que accionan T.
 long duration; //Variable para guardar cuando se tardo en regresar el sonido.
 int distance; //Variable para guardar la distancia calculada
-
-void setup() {
-  DHT11.attach(2); //Se realiza la conexion al pin analogo 2 al que se encuentra conectada la linea de datos del sensor.  
-  Serial.begin(115200); //Comunicacion a 115200.
-  pinMode(trigPin, OUTPUT); //Configura el pin del trigger como Output
-  pinMode(echoPin, INPUT); //Configura el pin del echo como Input
-}
 
 ```
