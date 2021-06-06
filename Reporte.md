@@ -108,11 +108,11 @@ contador = contador + 1; //Va aumentando el valor del contador en uno por cada s
 
 # Código a ejecutar por parte de la Raspberry Pi
 
-Al encontrase múltiples archivos en el folder de la Raspberry como los componentes de la interfaz, el código de la interfaz, etc. Solo se describe aquí el código principal para correr todo el sistema. Este código lleva de nombre hub.py.
+Al encontrarse múltiples archivos en el folder de la Raspberry como los componentes de la interfaz, el código de la interfaz, etc. Solo se describe aquí el código principal para correr todo el sistema. Este código lleva de nombre hub.py.
 
 Hub.py al ejecutarse inicia la interfaz gráfica gracias a las imágenes en el folder junto con el código de GUI.py (generado a partir de la herramienta de diseño de Qt Designer). Al iniciarse este actualiza las etiquetas de la interfaz con los valores de los sensores recibidos por medio de la comunicación serial. También se actualiza un reloj mostrando la hora y al iniciar el sistema se genera el texto de la etiqueta relacionada con la fecha. Al igual que con 2 botones en la interfaz se puede abrir (con la aplicación predeterminada del sistema operativo) un archivo de texto que registra los valores de los sensores cada segundo y con el otro ampliar la señal de video recibida por medio de una cámara externa. Al pasar 10 segundos se envían a Wia y a una pantalla OLED los valores registrados por parte de la Raspberry Pi.
 
-De esta manera este código lidia con los puntos restantes requeridos que consisten en que se desplieguen los datos en una pantalla, que se registren los valores a cada segundo recibidos y que se puedan ver en la interfaz, que se observen estos junto con la hora y fecha en la que se recibieron (esto se registra junto con los datos de los sensores en el archivo de texto) y que se envíen los datos a Wia.
+De esta manera este código lidio con los puntos restantes requeridos que consisten en que se desplieguen los datos en una pantalla, que se registren los valores a cada segundo recibidos y que se puedan ver en la interfaz, que se observen estos junto con la hora y fecha en la que se recibieron (esto se registra junto con los datos de los sensores en el archivo de texto) y que se envíen los datos a Wia.
 
 Empezando el código se puede ver que de la línea 1 a la 25 consisten en la importación de las librerías necesarias.
 
@@ -176,7 +176,7 @@ ser.flushInput() #Prepara el buffer del Serial al descartar todo su contenido pr
 
 ```
 
-De la línea 54 a la línea 61 se declaran los mismos caracteres con los que se mandan los datos desde la Arduino con el fin de poder revisar los mensaje recibidos por la comunicación serial y saber que dato va con que etiqueta. También se declara la instancia de Wia junto con la clave que proporciona la pagina con el fin de poder vincular los datos publicados a un evento (con dichos eventos se diferencian los datos por parte de la página.
+De la línea 54 a la línea 61 se declaran los mismos caracteres con los que se mandan los datos desde la Arduino con el fin de poder revisar los mensajes recibidos por la comunicación serial y saber que dato va con que etiqueta. También se declara la instancia de Wia junto con la clave que proporciona la página con el fin de poder vincular los datos publicados a un evento (con dichos eventos se diferencian los datos por parte de la página.
 
 ``` python
 tempi = "C" #Variable que contiene el caracter que relaciona el dato recibido con el valor de la temperatura.
@@ -246,7 +246,7 @@ De la línea 102 a la línea 108 se encuentran los métodos que preparan las im�
                 self.camWindow.cam_display.setPixmap(QPixmap.fromImage(Image)) #Convierte la imagen en un PixMap para que la muestre PyQt. Camara 2 o ventana 2 en otras palabras.
 
 ```
-De la línea 109 a la línea 173 se encuentra el método que recibe las lecturas, las despliega en la pantalla OLED, las registra en el archivo de texto y las manda a Wia al igual que actualiza la hora del reloj. Para esto el método se ejecuta cada 100 milisegundos en base a un timer declarado previamente. Primero actualiza el reloj con la hora actual, dado a que llega solo hasta segundos realmente no se nota un cambio hasta que este ultimo valor cambie. Si se detecta un nuevo mensaje recibido por la comunicación serial y este no viene vacío entonces se ejecuta el resto del programa. Se decodifica el valor del mensaje recibido y se convierte a String para su manipulación posterior. Se buscan los caracteres previamente descritos en líneas de código anteriores con el fin de ubicar a que sensor está relacionado el valor recibido. Conforme se van ubicando se van actualizando variables globales en las cuales se guardan los valores junto con un texto predeterminado. También se van actualizando las etiquetas correspondientes. Posteriormente se abre un archivo al cual se le agregan (en caso de no existir se crea) los datos junto con su texto, la fecha y la hora en la que llegaron. Luego se cierra el archivo para reflejar los cambios recientes. Al llegar el carácter ´T´ como mensaje se envían los datos a Wia junto con un nombre de eventos relacionados para que los widgets de Wia puedan distinguirlos (estas llamadas a Wia absorben los recursos del programa por lo cual pueden atrasar la llegada de los otros datos causando diferencias en hora de llegada sin embargo no se pierden datos). Finalmente se borra el contenido previo de la pantalla, se ajusta el formato del texto que imprime con los valores nuevos recibidos y se imprimen los datos en esta.
+De la línea 109 a la línea 173 se encuentra el método que recibe las lecturas, las despliega en la pantalla OLED, las registra en el archivo de texto y las manda a Wia al igual que actualiza la hora del reloj. Para esto el método se ejecuta cada 100 milisegundos en base a un timer declarado previamente. Primero actualiza el reloj con la hora actual, dado a que llega solo hasta segundos realmente no se nota un cambio hasta que este último valor cambie. Si se detecta un nuevo mensaje recibido por la comunicación serial y este no viene vacío entonces se ejecuta el resto del programa. Se decodifica el valor del mensaje recibido y se convierte a String para su manipulación posterior. Se buscan los caracteres previamente descritos en líneas de código anteriores con el fin de ubicar a que sensor está relacionado el valor recibido. Conforme se van ubicando se van actualizando variables globales en las cuales se guardan los valores junto con un texto predeterminado. También se van actualizando las etiquetas correspondientes. Posteriormente se abre un archivo al cual se le agregan (en caso de no existir se crea) los datos junto con su texto, la fecha y la hora en la que llegaron. Luego se cierra el archivo para reflejar los cambios recientes. Al llegar el carácter ´T´ como mensaje se envían los datos a Wia junto con un nombre de eventos relacionados para que los widgets de Wia puedan distinguirlos (estas llamadas a Wia absorben los recursos del programa por lo cual pueden atrasar la llegada de los otros datos causando diferencias en hora de llegada sin embargo no se pierden datos). Finalmente se borra el contenido previo de la pantalla, se ajusta el formato del texto que imprime con los valores nuevos recibidos y se imprimen los datos en esta. Si se detecta una interrupción generada por el teclado esto causa que se termine el programa completo.
 
 ``` python
 def showTime(self): #Metodo que actualiza la hora del reloj, realiza la lectura de los sensores, los despliega en la pantalla OLED, los manda a Wia y los guarda en un archivo de texto.
@@ -323,7 +323,7 @@ def showDate(self): #Metodo el cual muestra la fecha en el cuadro de texto desti
                 self.date.setText(read) #Se muestra la informacion en el cuadro de texto asignado para la fecha al mandar el texto de read.
                         
 ```
-De la línea 179 a la 186 se encuentra el metodo con el cual al presionarse el boton con una imagen de una casa se abre el archivo de texto en su ultimo estado.
+De la línea 179 a la 186 se encuentra el método con el cual al presionarse el botón con una imagen de una casa se abre el archivo de texto en su último estado.
 
 ``` python
 def on_click_home(self): #Metodo que se ejecuta al presionar el boton de casa. Abre el archivo de texto de monitoreo en la aplicacion default cada vez que se presiona.
@@ -335,7 +335,7 @@ def on_click_home(self): #Metodo que se ejecuta al presionar el boton de casa. A
                         subprocess.call(["xdg-open", r'/home/pi/Documents/Proyecto/SmartHub/monitoreo.txt']) #Se abre el archivo de monitoreo en la aplicacion default.
 
 ```
-De la línea 187 a la línea 203 se encuentra el método que alterna entre las ventanas de la cámara. Al iniciar el programa una vista de la cámara se ve en una ventana pequeña a lado de la etiqueta que registra el valor de la luz y al presionarse el botón de la cámara se oculta esta ventana y se abre otra en la cual se observa la misma imagen pero con un tamaño mayor. Si se vuelve a presionar el botón se cierra la ventana con la imagen ampliada y vuelve a aparecer la que tiene la imagen chica.
+De la línea 187 a la línea 203 se encuentra el método que alterna entre las ventanas de la cámara. Al iniciar el programa una vista de la cámara se ve en una ventana pequeña a lado de la etiqueta que registra el valor de la luz y al presionarse el botón de la cámara se oculta esta ventana y se abre otra en la cual se observa la misma imagen, pero con un tamaño mayor. Si se vuelve a presionar el botón se cierra la ventana con la imagen ampliada y vuelve a aparecer la que tiene la imagen chica.
 
 ``` python
 def on_click_cam(self): #Metodo que se ejecuta al presionar el boton de la camara. Abre una ventana secundaria con una vista ampliada de la camara. En el caso de que esta estuviera abierta entonces se cierra.
@@ -395,7 +395,7 @@ class Camera2(QThread): #Clase que formatea el video de la camara 2, la acciona 
 
 ```
 
-De la línea 238 a la línea 260 se encuentra la clase que provee de formato a la ventana con la vista de la cámara más grande dado a que esta no se creo con QT Designer y fue hecha desde cero. Debido a esto requirió los elementos con los cuales vincular el video de la cámara, aparecer al ser invocada, etc.
+De la línea 238 a la línea 260 se encuentra la clase que provee de formato a la ventana con la vista de la cámara más grande dado a que esta no se creó con QT Designer y fue hecha desde cero. Debido a esto requirió los elementos con los cuales vincular el video de la cámara, aparecer al ser invocada, etc.
 
 ``` python
 class CamWindow(QWidget): #Clase con la que se forma la ventana de la version mas grande de la camara.
