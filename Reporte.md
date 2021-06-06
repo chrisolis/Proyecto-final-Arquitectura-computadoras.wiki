@@ -1,3 +1,5 @@
+# Código a ejecutar por parte del Arduino
+
 Este reporte no entra en la descripción especifica de cada línea dado a los comentarios con los que ya vienen los códigos cargados. Este reporte sirve como un resumen general de las soluciones implementadas para cada uno de los incisos que se especificaron en el apartado de Canvas.
 
 El código de Arduino bajo el nombre proyecto.ino se encarga del primer punto. Este establece que se deben medir 3 variables físicas diferentes. Las variables que decidimos medir fueron la distancia, luz y temperatura.
@@ -103,3 +105,5 @@ contador = contador + 1; //Va aumentando el valor del contador en uno por cada s
   }
 }
 ```
+
+# Código a ejecutar por parte de la Raspberry Pi
