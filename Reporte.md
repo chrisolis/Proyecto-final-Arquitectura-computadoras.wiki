@@ -112,6 +112,8 @@ Al encontrase múltiples archivos en el folder de la Raspberry como los componen
 
 Hub.py al ejecutarse inicia la interfaz gráfica gracias a las imágenes en el folder junto con el código de GUI.py (generado a partir de la herramienta de diseño de Qt Designer). Al iniciarse este actualiza las etiquetas de la interfaz con los valores de los sensores recibidos por medio de la comunicación serial. También se actualiza un reloj mostrando la hora y al iniciar el sistema se genera el texto de la etiqueta relacionada con la fecha. Al igual que con 2 botones en la interfaz se puede abrir (con la aplicación predeterminada del sistema operativo) un archivo de texto que registra los valores de los sensores cada segundo y con el otro ampliar la señal de video recibida por medio de una cámara externa. Al pasar 10 segundos se envían a Wia y a una pantalla OLED los valores registrados por parte de la Raspberry Pi.
 
+De esta manera este código lidia con los puntos restantes requeridos que consisten en que se desplieguen los datos en una pantalla, que se registren los valores a cada segundo recibidos y que se puedan ver en la interfaz, que se observen estos junto con la hora y fecha en la que se recibieron (esto se registra junto con los datos de los sensores en el archivo de texto) y que se envíen los datos a Wia.
+
 Empezando el código se puede ver que de la línea 1 a la 25 consisten en la importación de las librerías necesarias.
 
 ``` python
@@ -141,16 +143,51 @@ from PyQt5 import QtCore, QtGui, QtWidgets #5
 from PyQt5.QtGui import * #6
 from GUI import* #7
 ```
-De la línea 26 a la 29
+De la línea 26 a la 53 se realizó la configuración inicial de la cámara, el control de la pantalla OLED por medio de I2C y la configuración de la comunicación serial por parte de la Raspberry.
 
 ``` python
 #Configuracion del video de la camara
 
 Capture = cv2.VideoCapture(0) #Asigna el video de la camara que aparece en el indice como 0 a la variable Capture (para uso futuro en los metodos de Camera) por medio de la libreria cv2.
+
+#Configuracion inicial de la pantalla OLED.
+
+oled_reset = digitalio.DigitalInOut(board.D4) #Asigna un pin para que funcione como reset de la pantalla.
+WIDTH = 128 #Pixeles de altura de la pantalla
+HEIGHT = 32 #Pixeles de ancho de la pantalla
+BORDER = 5  #Pixeles a usar como borde en la pantalla en llamadas futuras.
+i2c = board.I2C() #Crea la interfaz I2C
+#Crea el objeto OLED de la clase adafruit ssd1306 al pasar los parametros como altura, ancho, 
+#interfaz, direccion I2C a como aparece en el listado de la Raspberry y un pin de reseteo. 
+#Todos pertenecientes a la pantalla.
+oled = adafruit_ssd1306.SSD1306_I2C(WIDTH, HEIGHT, i2c, addr=0x3C, reset=oled_reset)
+
+#Configuracion inicial para la comunicacion serial.
+
+ser = serial.Serial('/dev/ttyACM0',baudrate=115200, timeout = 0.05) #Declaracion de la comunicacion
+#serial al pasar parametros direccion en los dispositivos listados bajo comunicacion USB 
+#(la del Arduino), tasa de baudios (velocidad de comunicacion) y timeout (permite el paso de bytes 
+#despues de que se recibe cierto numero o regresa los recibidos en un determinado intervalo 
+#de tiempo)
+ser.flushInput() #Prepara el buffer del Serial al descartar todo su contenido previo.
+
+#Variables a emplear para la preparacion de los datos recibidos por la comunicacion serial a
+#imprimir en la pantalla, mandar a Wia y almacenar en un archivo de texto.
+
 ```
 
+De la línea 54 a la línea 61 se declaran los mismos caracteres con los que se mandan los datos desde la Arduino con el fin de poder revisar los mensaje recibidos por la comunicación serial y saber que dato va con que etiqueta. También se declara la instancia de Wia junto con la clave que proporciona la pagina con el fin de poder vincular los datos publicados a un evento (con dichos eventos se diferencian los datos por parte de la página.
+
 ``` python
+tempi = "C" #Variable que contiene el caracter que relaciona el dato recibido con el valor de la temperatura.
+dis = "D" #Variable que contiene el caracter que relaciona el dato recibido con el valor de la distancia.
+lux = "L" #Variable que contiene el caracter que relaciona el dato recibido con el valor de la luz.
+tim = "T" #Variable que contiene el caracter que indica el paso de 10 segundos.
+wia = Wia() #Se declara una instancia de Wia
+wia.access_token = "d_sk_q6BqHXZezCccCZOOblxNCo8j" #Token con el cual Wia reconoce a que 
+#dispositivo se relaciona los eventos y/o informacion publicada a la pagina.
 ```
+De la línea 62 a la línea 260 se describe los elementos de la interfaz en cuanto a estilo, funcionamiento, etc.
 
 ``` python
 ```
