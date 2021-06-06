@@ -187,18 +187,132 @@ wia = Wia() #Se declara una instancia de Wia
 wia.access_token = "d_sk_q6BqHXZezCccCZOOblxNCo8j" #Token con el cual Wia reconoce a que 
 #dispositivo se relaciona los eventos y/o informacion publicada a la pagina.
 ```
-De la línea 62 a la línea 260 se describe los elementos de la interfaz en cuanto a estilo, funcionamiento, etc.
+De la línea 62 a la línea 260 se describe los elementos de la interfaz en cuanto a estilo, funcionamiento, etc. De la línea 62 a la línea 91 el código consta en creación de instancias para las etiquetas, botones, reloj, etc. Al igual que el formateo del estilo con las que las mismas aparecen desplegadas.
 
 ``` python
+class Ui_MainWindow(QtWidgets.QMainWindow,Ui_MainWindow): #Configuracion de la pantalla principal.
+        def __init__(self):
+                super().__init__()
+                self.setupUi(self)
+                self.setWindowTitle("Smart Hub") #Se altera el nombre principal de la ventana donde se monitorean los datos.
+                self.camWindow = CamWindow() #Se asigna un formato para la ventana que contiene el video de la camara.
+                self.Camera = Camera()
+                self.Camera2 = Camera2()
+                temp = 32 #Se declara un valor inicial para la etiqueta que refleja la temperatura (Pronto se remplaza por el valor leido por la comunicacion serial)
+                oImage = QImage("b1.jpg") #Se asigna a una variable la imagen que se va a utilizar como fondo.								# Se asigna a una variable la imgaen que se va a utilizar como fondo 
+                sImage = oImage.scaled(QSize(800,480)) #Se dimensiona la imagen al tamaño fijo de la ventana principal
+                palette = QPalette() # QPalette -> clase que "pinta" los elementos en la ventana
+                palette.setBrush(10, QBrush(sImage)) # Establece el pincel en el grupo de colores especificado, en este caso, los colores de la imagen utilizada
+                self.setPalette(palette) #"Pinta" la imagen de la ventana principal
+
+                timer = QTimer(self) #Se declara un timer por medio de Qtimer.
+                timer.timeout.connect(self.showTime) #Se conecta la funcion de lectura de datos al timeout del timer. Se ejecutra cada vez que pase el tiempo declarado en timer.start.
+                timer.start(100) # Actualiza cada 100 milisegundos
+
+#-------------- Style ---------------- Establece el formato de los componentes de la interfaz como las etiquetas, botones, etc. Da color, tamano, etc.
+                self.tmp_lb.setStyleSheet("""QLabel {border-radius: 25px; color: white; background-color: rgba(255, 255, 255, 50)}""")
+                self.tmp_lb.setText(str(temp)+"°")
+                self.tmp_lb.setStyleSheet("""QLabel {border: solid white;}""")
+                self.dial_lb.setStyleSheet("""QLabel {border: 2px solid white; border-radius: 10px;color: white; background-color: rgba(0, 0, 0, 50)}""")
+                self.dial_lb_2.setStyleSheet("""QLabel {border: 2px solid white; border-radius: 10px;color: white; background-color: rgba(0, 0, 0, 50)}""")
+                self.label.setStyleSheet("""QLabel {border-radius: 10px;color: white; background-color: rgba(0, 0, 0, 50)}""")
+                self.label_2.setStyleSheet("""QLabel {border-radius: 10px;color: white; background-color: rgba(0, 0, 0, 50)}""")
+                self.date.setStyleSheet("""QLabel {color: #555b6e}""")
+                self.Clock.setStyleSheet("""QLabel {color: white}""")
+                self.alert.setStyleSheet("""QLabel {border-radius: 10px; color: white; background-color: rgba(255, 255, 255, 50)}""")
 ```
+De la línea 92 a la línea 101 ocurren las vinculaciones de los botones con sus métodos en cuanto a que debe realizar al ser presionados, el inicio del método que actualiza la fecha, la hora, captura los datos recibidos, los registra en el archivo de texto (uno por uno para que siempre que se pueda consultar apenas llegue un dato nuevo), los despliega en la pantalla oled y los manda a Wia. AL igual que se inicia el método que muestra la señal de video de la cámara.
 
 ``` python
+#--------------- Events ------------------- Establece las acciones a realizar de parte de los botones al ser presionados. Los vincula con los metodos existentes en la parte inferior del programa.		
+                self.cam_btn.clicked.connect(self.on_click_cam) #Conecta al boton cam con el metodo self.on_click_cam
+                self.home_btn.clicked.connect(self.on_click_home) #Conecta al boton home con el metodo self.on_click_home
+
+#----------------------------------------
+                self.showDate() #Se ejecuta la funcion showDate con la que se actualiza los elementos que despliegan la fecha en la interfaz.
+                self.showTime() #Se ejecuta la funcion showTime con la que se actualiza la hora, se van leyendo los valores recibidos, se publica a Wia y se actualiza el archivo de texto.
+                self.Camera.start() #Se ejecuta la apertura del video de la camara.
+                self.Camera.ImageUpdate.connect(self.ImgUpdSlot) #Se vincula el metodo que actualiza la imagen de la camara con un atributo de la ejecucion de la misma.
+                
 ```
+De la línea 102 a la línea 108 se encuentran los métodos que preparan las imágenes recibidas por la cámara de video para funcionar con las etiquetas de PyQt. Existen 2 dado a las 2 ventanas que nosotros ocupamos. La primera es una vista previa de una dimensión chica y la segunda es una escala mayor que aparece en otra ventana.
 
 ``` python
+#----------------------------------------
+        def ImgUpdSlot(self, Image):
+                self.cam.setPixmap(QPixmap.fromImage(Image)) #Convierte la imagen en un PixMap para que la muestre PyQt. Camara 1 o ventana 1 en otras palabras.
+
+        def ImgUpdSlot2(self, Image):
+                self.camWindow.cam_display.setPixmap(QPixmap.fromImage(Image)) #Convierte la imagen en un PixMap para que la muestre PyQt. Camara 2 o ventana 2 en otras palabras.
+
 ```
+De la línea 109 a la línea 173 se encuentra el método que recibe las lecturas, las despliega en la pantalla OLED, las registra en el archivo de texto y las manda a Wia...
 
 ``` python
+def showTime(self): #Metodo que actualiza la hora del reloj, realiza la lectura de los sensores, los despliega en la pantalla OLED, los manda a Wia y los guarda en un archivo de texto.
+                currentTime = QTime.currentTime() #Se llamada al metodo currentTime del objeto QT time con el fin de asignar a una variable el tiempo actual de la computadora que nos devuelve el metodo.
+                displayTxt = currentTime.toString('hh:mm') #Se le aplica un formato a la hora del sistema y se convierte a string.
+                self.Clock.setText(displayTxt) #Actualiza el reloj con la hora previamente formateada.
+                try: #Intenta lo siguiente a menos que detecte una interrupcion por parte del teclado.
+                        s= ser.readline() #Lee el dato que llego por la comunicacion serial.
+                        s= s.strip() #Elimina los espacios extra al inicio y al final del dato.
+                        mensaje = s.decode() #Decodifica el dato y lo asigna como mensaje.
+                        if (mensaje != ''):
+                                #Conversion del mensaje a un string a desplegar en la terminal y a ser revisado por el codigo subsecuente.
+                                text = str(mensaje)
+                                print(text) #Imprime en la terminal.
+                                #Se declaran como globales procetemp, procedist, procelux con el fin de poder ser accesados por todas las condiciones posteriores a en las que se les asgina un valor.
+                                global procetemp
+                                global procedist
+                                global procelux
+                                if(text.find(tempi) != -1): #Si se encuentra el caracter 'C'.
+                                        procetemp = text.replace('C', '') #Se elimina el caracter del mensaje.
+                                        self.tmp_lb.setText(str(procetemp)+"°") #Se modifica el texto de la etiqueta para que muestre la nueva temperatura.
+                                elif(text.find(lux) != -1): #Si se encuentra el caracter 'L'.
+                                        procelux = text.replace('L', '') #Se elimina el caracter del mensaje.
+                                        self.dial_lb_2.setText(str(procelux)+" %") #Se modifica el texto de la etiqueta para que muestre el nuevo brillo.
+                                elif(text.find(dis) != -1): #Si se encuentra el caracter 'D'.
+                                        procedist = text.replace('D', '') #Se elimina el caracter del mensaje.
+                                        self.dial_lb.setText(str(procedist)+" cm") #Se modifica el texto de la etiqueta para que muestre la nueva distancia.
+                                        currentDT = datetime.datetime.now() #Se extrae la informacion de la fecha actual por medio de datetime.date.now y se asigna al objeto currentDT
+                                        f = open('/home/pi/Documents/Proyecto/SmartHub/monitoreo.txt','a') #Se abre el archivo de texto monitoreo con una a (append) para agregarle informacion. Si no existiera el archivo entonces lo crea.
+                                        fecha = str("\n" + "Dia: " + str(currentDT.day) + "/" + str(currentDT.month) + "/" + str(currentDT.year) + ", Hora: " + str(currentDT.hour) + ":" + str(currentDT.minute) + ":" + str(currentDT.second)) #Se arma un string con los valores del dia, mes, anio, hora, minuto y segundo.
+                                        f.write(fecha) #Se escribe dicho string en el archivo de texto de monitoreo.
+                                        sensores = str(". Valores registrados -> Temperatura: " + str(procetemp) + " Celsius , Distancia: " + str(procedist) + " cm y Brillo: " + str(procelux) + "\n") #Se arma un string con los valores de los sensores junto con texto especificando que son cada uno.
+                                        f.write(sensores) #Se escribe dicho string posterior al string de la fecha.
+                                        f.close() #Se cierra el archivo para poder consultar los cambios en medio de la ejecucion si asi se deseara.
+                                elif(text.find(tim) != -1): #Si se encuentra el caracter 'T'. Se publican los valores de los sensores con su formato correspondiente a Wia, se limpia la pantalla y se despliegan los nuevos ultimos valores recibidos en esos 10 segundos.
+                                        wia.Event.publish(name="temp", data=procetemp) #Se publica la informacion del sensor de temperatura bajo el evento temp.
+                                        time.sleep(0.01)
+                                        wia.Event.publish(name="dista", data=procedist) #Se publica la informacion del sensor de temperatura bajo el evento dista.
+                                        time.sleep(0.01)
+                                        wia.Event.publish(name="luxa", data=procelux) #Se publica la informacion del sensor de temperatura bajo el evento luxa.
+                                        time.sleep(0.01)
+                                        #Limpieza de pantalla, construccion de cuadros en el marco de la misma.
+                                        oled.fill(0)
+                                        oled.show()
+                                        image = Image.new("1", (oled.width, oled.height))
+                                        draw = ImageDraw.Draw(image)
+                                        draw.rectangle((0, 0, oled.width, oled.height), outline=255, fill=255)
+                                        draw.rectangle(
+                                        (BORDER, BORDER, oled.width - BORDER - 1, oled.height - BORDER - 1),
+                                        outline=0,
+                                        fill=0,
+                                        )
+                                        font = ImageFont.load_default()
+                                        #Cambio de text a desplegar en la pantalla OLED por uno conformado con los 3 valores de los sensores y despliegue del mensaje.
+                                        text = str(str(procetemp) + ", " + str(procedist) + ", " + str(procelux))
+                                        (font_width, font_height) = font.getsize(text)
+                                        draw.text(
+                                        (oled.width // 2 - font_width // 2, oled.height // 2 - font_height // 2),
+                                        text,
+                                        font=font,
+                                        fill=255,
+                                        )
+                                        oled.image(image)
+                                        oled.show()
+                except KeyboardInterrupt: #En caso de detectarse una interrupcion causada por el teclado se termina el programa.
+                        sys.exit() #Terminacion del programa al manejar la excepcion.
 ```
 
 ``` python
