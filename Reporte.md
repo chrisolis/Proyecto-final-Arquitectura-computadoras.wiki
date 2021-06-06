@@ -246,7 +246,7 @@ De la línea 102 a la línea 108 se encuentran los métodos que preparan las im�
                 self.camWindow.cam_display.setPixmap(QPixmap.fromImage(Image)) #Convierte la imagen en un PixMap para que la muestre PyQt. Camara 2 o ventana 2 en otras palabras.
 
 ```
-De la línea 109 a la línea 173 se encuentra el método que recibe las lecturas, las despliega en la pantalla OLED, las registra en el archivo de texto y las manda a Wia...
+De la línea 109 a la línea 173 se encuentra el método que recibe las lecturas, las despliega en la pantalla OLED, las registra en el archivo de texto y las manda a Wia al igual que actualiza la hora del reloj. Para esto el método se ejecuta cada 100 milisegundos en base a un timer declarado previamente. Primero actualiza el reloj con la hora actual, dado a que llega solo hasta segundos realmente no se nota un cambio hasta que este ultimo valor cambie. Si se detecta un nuevo mensaje recibido por la comunicación serial y este no viene vacío entonces se ejecuta el resto del programa. Se decodifica el valor del mensaje recibido y se convierte a String para su manipulación posterior. Se buscan los caracteres previamente descritos en líneas de código anteriores con el fin de ubicar a que sensor está relacionado el valor recibido. Conforme se van ubicando se van actualizando variables globales en las cuales se guardan los valores junto con un texto predeterminado. También se van actualizando las etiquetas correspondientes. Posteriormente se abre un archivo al cual se le agregan (en caso de no existir se crea) los datos junto con su texto, la fecha y la hora en la que llegaron. Luego se cierra el archivo para reflejar los cambios recientes. Al llegar el carácter ´T´ como mensaje se envían los datos a Wia junto con un nombre de eventos relacionados para que los widgets de Wia puedan distinguirlos (estas llamadas a Wia absorben los recursos del programa por lo cual pueden atrasar la llegada de los otros datos causando diferencias en hora de llegada sin embargo no se pierden datos). Finalmente se borra el contenido previo de la pantalla, se ajusta el formato del texto que imprime con los valores nuevos recibidos y se imprimen los datos en esta.
 
 ``` python
 def showTime(self): #Metodo que actualiza la hora del reloj, realiza la lectura de los sensores, los despliega en la pantalla OLED, los manda a Wia y los guarda en un archivo de texto.
@@ -314,6 +314,120 @@ def showTime(self): #Metodo que actualiza la hora del reloj, realiza la lectura 
                 except KeyboardInterrupt: #En caso de detectarse una interrupcion causada por el teclado se termina el programa.
                         sys.exit() #Terminacion del programa al manejar la excepcion.
 ```
+De la línea 174 a la línea 178 se encuentra el método que actualiza la etiqueta de la fecha al iniciar el programa.
 
 ``` python
+def showDate(self): #Metodo el cual muestra la fecha en el cuadro de texto destinado para esta en la intefaz.
+                today = datetime.date.today() #Se extrae la informacion de la fecha actual por medio de datetime.date.today y se asigna a today.
+                read = today.strftime("%a, %b %d") #Se convierte en string la fecha asignada con un formato especifico por medio de strftime y se almacena en la variable read.
+                self.date.setText(read) #Se muestra la informacion en el cuadro de texto asignado para la fecha al mandar el texto de read.
+                        
+```
+De la línea 179 a la 186 se encuentra el metodo con el cual al presionarse el boton con una imagen de una casa se abre el archivo de texto en su ultimo estado.
+
+``` python
+def on_click_home(self): #Metodo que se ejecuta al presionar el boton de casa. Abre el archivo de texto de monitoreo en la aplicacion default cada vez que se presiona.
+                if (self.rb_home.isChecked()): #Si el circulo que aparece debajo estuviera encendido
+                        self.rb_home.setChecked(False) #Se apaga el circulo
+                        subprocess.call(["xdg-open", r'/home/pi/Documents/Proyecto/SmartHub/monitoreo.txt']) #Se abre el archivo de monitoreo en la aplicacion default.
+                else:
+                        self.rb_home.setChecked(True) #Si estuviera apagado entonces se enciende.
+                        subprocess.call(["xdg-open", r'/home/pi/Documents/Proyecto/SmartHub/monitoreo.txt']) #Se abre el archivo de monitoreo en la aplicacion default.
+
+```
+De la línea 187 a la línea 203 se encuentra el método que alterna entre las ventanas de la cámara. Al iniciar el programa una vista de la cámara se ve en una ventana pequeña a lado de la etiqueta que registra el valor de la luz y al presionarse el botón de la cámara se oculta esta ventana y se abre otra en la cual se observa la misma imagen pero con un tamaño mayor. Si se vuelve a presionar el botón se cierra la ventana con la imagen ampliada y vuelve a aparecer la que tiene la imagen chica.
+
+``` python
+def on_click_cam(self): #Metodo que se ejecuta al presionar el boton de la camara. Abre una ventana secundaria con una vista ampliada de la camara. En el caso de que esta estuviera abierta entonces se cierra.
+                if (self.rb_cam.isChecked()): #En caso de estar cerrada la segunda ventana.
+                        self.Camera.stop() #Se detiene la camara 1, la camara de la ventana chica.
+                        self.rb_cam.setChecked(False) #Altera el circulo asociado a la ventana de la camara y lo pone en falso.
+                        self.cam.setHidden(True) #Oculta el contenido del video de la camara 1.
+                        self.camWindow.show() #Muestra la nueva ventana de la camara 2.
+                        self.Camera2.start() #Inicia el video de la camara 2 a desplegar.
+                        self.Camera2.ImageUpdate.connect(self.ImgUpdSlot2) #Vincula el metodo que va actualizando la imagen de la camara con lo que la prepara para trabajar con PyQt.
+                        
+                else: #En caso de estar abierta la segunda ventana.
+                        self.Camera2.stop() #Se detiene la camara 2, la camara de la ventana grande.
+                        self.rb_cam.setChecked(True) #Altera el circulo asociado a la ventana de la camara y lo pone encendido.
+                        self.cam.setHidden(False) #Reaparece el contenido del video de la camara 1.
+                        self.camWindow.hide() #Oculta la ventana grande de la camara 2.
+                        self.Camera.start() #Inicia el video de la camara 1 a desplegar.
+                        self.Camera.ImageUpdate.connect(self.ImgUpdSlot) #Vincula el metodo que va actualizando la imagen de la camara con lo que la prepara para trabajar con PyQt.		
+
+```
+De la línea 204 a la línea 237 se encuentran las clases de las cámaras con las cuales se formatean sus imágenes, se inician sus videos y se detienen.
+
+``` python
+#----------------------------------------
+class Camera(QThread): #Clase que formatea el video de la camara 1, la acciona y la detiene.
+        ImageUpdate = pyqtSignal(QImage)
+        def run(self):
+                self.ThreadActive = True
+                while self.ThreadActive:
+                        ret, frame = Capture.read()
+                        if ret:
+                                Image = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                                FlippedImage = cv2.flip(Image, 1)
+                                convert2QtFom = QImage(FlippedImage.data, FlippedImage.shape[1], FlippedImage.shape[0], QImage.Format_RGB888)
+                                Pic = convert2QtFom.scaled(161,101, Qt.KeepAspectRatio)
+                                self.ImageUpdate.emit(Pic)
+        def stop(self): #En el caso de detener la imagen simplemente pone en falso el thread que mantienen la imagen corriendo.
+                self.ThreadActive = False
+                self.quit()
+
+class Camera2(QThread): #Clase que formatea el video de la camara 2, la acciona y la detiene.
+        ImageUpdate = pyqtSignal(QImage)
+        def run(self):
+                self.ThreadActive = True
+                while self.ThreadActive:
+                        ret, frame = Capture.read()
+                        if ret:
+                                Image = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                                FlippedImage = cv2.flip(Image, 1)
+                                convert2QtFom = QImage(FlippedImage.data, FlippedImage.shape[1], FlippedImage.shape[0], QImage.Format_RGB888)
+                                Pic = convert2QtFom.scaled(500,300, Qt.KeepAspectRatio)
+                                self.ImageUpdate.emit(Pic)
+        def stop(self): #En el caso de detener la imagen simplemente pone en falso el thread que mantienen la imagen corriendo.
+                self.ThreadActive = False
+                self.quit()
+
+
+```
+
+De la línea 238 a la línea 260 se encuentra la clase que provee de formato a la ventana con la vista de la cámara más grande dado a que esta no se creo con QT Designer y fue hecha desde cero. Debido a esto requirió los elementos con los cuales vincular el video de la cámara, aparecer al ser invocada, etc.
+
+``` python
+class CamWindow(QWidget): #Clase con la que se forma la ventana de la version mas grande de la camara.
+        def __init__(self, parent = None):
+                super().__init__()
+                self.setWindowTitle("Cam")
+
+                self.setFixedSize(420, 380) #Se dimensiona el cuadro de la imagen para que la misma no aparezca pixeleada mas adelante.
+
+                oImage = QImage("b4.jpg") #Se asigna a una variable la imgaen que se va a utilizar como fondo 
+                sImage = oImage.scaled(QSize(600,450)) #Se dimensiona la imagen al tamaño fijo de la ventana principal
+                palette = QPalette() #QPalette -> clase que "pinta" los elementos en la ventana
+                palette.setBrush(10, QBrush(sImage)) #Establece el pincel en el grupo de colores especificado, en este caso, los colores de la imagen utilizada
+                self.setPalette(palette)
+
+                self.cam_display = QtWidgets.QLabel(self)
+                self.cam_display.setGeometry(QtCore.QRect(10, 10, 400, 300))
+                self.cam_display.setAutoFillBackground(True)
+                self.cam_display.setFrameShape(QtWidgets.QFrame.Panel)
+                self.cam_display.setFrameShadow(QtWidgets.QFrame.Sunken)
+                self.cam_display.setText("")
+                self.setWindowFlag(QtCore.Qt.WindowCloseButtonHint, False)
+                self.setWindowFlag(QtCore.Qt.WindowMinimizeButtonHint, False)
+
+
+```
+De la línea 261 a la línea a la 265 se encuentran las líneas que crean la ventana principal de la interfaz, invocan los widgets relacionados y los ejecutan.
+
+``` python
+if __name__ == "__main__":
+        app = QtWidgets.QApplication([]) #Declaracion de app la cual se usa para la aparicion de la ventana principal.
+        window = Ui_MainWindow() #Asignacion de la invocacion de la ventana principal a la variable window.
+        window.show() #Metodo show que causa la aparicion de la ventana principal.
+        app.exec_() #Ejecucion de la ventana principal
 ```
